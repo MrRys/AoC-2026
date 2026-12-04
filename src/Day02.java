@@ -67,6 +67,10 @@ public class Day02 extends Day {
         return Math.floorMod(nextIdx - currIdx - 1, waypoints.length()) + 1;
     }
 
+    private long getDistance(int currIdx, int nextIdx) {
+        return Math.floorMod(nextIdx - currIdx - 1, waypoints.length()) + 1;
+    }
+
     private long[] countWaypoints() {
         long[] counter =  new long[waypoints.length()];
 
