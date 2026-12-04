@@ -53,7 +53,7 @@ public class Day02 extends Day {
                 continue;
             }
 
-            result += getDistance(waypoints.charAt(currIdx), waypoints.charAt(nextIdx)) + (counter[nextIdx] - 1) * waypoints.length();
+            result += getDistance(currIdx, nextIdx) + (counter[nextIdx] - 1) * waypoints.length();
             currIdx = nextIdx;
         }
 
