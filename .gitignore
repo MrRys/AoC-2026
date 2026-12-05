@@ -32,3 +32,4 @@ bin/
 .DS_Store
 
 /inputs/
+/AoC2026.iml
