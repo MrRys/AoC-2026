@@ -68,14 +68,14 @@ public class Day05 extends Day {
                 for (int[] instruction : instructions) {
                     int newNumber = doInstruction(instruction, currNumber);
 
-                    if (newUnique.contains(newNumber)) {
+                    if (unique.contains(newNumber)) {
                         continue;
                     }
 
                     newUnique.add(newNumber);
                 }
             }
-            unique = newUnique;
+            unique.addAll(newUnique);
         }
 
         return unique;
@@ -85,26 +85,26 @@ public class Day05 extends Day {
         Set<Integer> unique = new HashSet<>();
         unique.add(0);
 
-        while (true) {
+        boolean run = true;
+        while (run) {
             Set<Integer> newUnique = new HashSet<>();
+            run = false;
 
             for (Integer currNumber : unique) {
 
                 for (int[] instruction : instructions) {
                     int newNumber = doInstruction(instruction, currNumber);
 
-                    if (newNumber / 10000 > 0 || newUnique.contains(newNumber)) {
+                    if (newNumber / 10000 > 0 || unique.contains(newNumber)) {
                         continue;
                     }
 
                     newUnique.add(newNumber);
+                    run = true;
                 }
             }
 
-            if (unique.size() == newUnique.size()) {
-                break;
-            }
-            unique = newUnique;
+            unique.addAll(newUnique);
         }
 
         return unique;
