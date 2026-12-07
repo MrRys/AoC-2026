@@ -1,5 +1,4 @@
 import java.io.IOException;
-import java.util.*;
 
 public class Day02 extends Day {
 
@@ -19,9 +18,13 @@ public class Day02 extends Day {
     }
 
     static void main() {
-        double time = System.currentTimeMillis();
         Day solution = new Day02();
+
+        double time = System.currentTimeMillis();
         System.out.println("Part 1: " + solution.part1());
+        System.out.println("Time: " + (System.currentTimeMillis() - time) / 1000 + "s");
+
+        time = System.currentTimeMillis();
         System.out.println("Part 2: " + solution.part2());
         System.out.println("Time: " + (System.currentTimeMillis() - time) / 1000 + "s");
     }
@@ -72,10 +75,10 @@ public class Day02 extends Day {
     }
 
     private long[] countWaypoints() {
-        long[] counter =  new long[waypoints.length()];
+        long[] counter = new long[waypoints.length()];
 
         for (char next : program.toCharArray()) {
-            switch(next) {
+            switch (next) {
                 case 'r' -> counter[0]++;
                 case 'o' -> counter[1]++;
                 case 'y' -> counter[2]++;

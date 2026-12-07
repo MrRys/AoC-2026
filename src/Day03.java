@@ -18,9 +18,13 @@ public class Day03 extends Day {
     }
 
     static void main() {
-        double time = System.currentTimeMillis();
         Day solution = new Day03();
+        
+        double time = System.currentTimeMillis();
         System.out.println("Part 1: " + solution.part1());
+        System.out.println("Time: " + (System.currentTimeMillis() - time) / 1000 + "s");
+
+        time = System.currentTimeMillis();
         System.out.println("Part 2: " + solution.part2());
         System.out.println("Time: " + (System.currentTimeMillis() - time) / 1000 + "s");
     }
