@@ -56,24 +56,24 @@ public class Day05 extends Day {
     private Set<Integer> getUniqueNumbers3Press() {
         Set<Integer> unique = new HashSet<>();
 
-        boolean firstQueue = true;
-        Queue<Integer> queue;
-        Queue<Integer> queue1 = new LinkedList<>();
-        Queue<Integer> queue2 = new LinkedList<>();
+        boolean firstStack = true;
+        Stack<Integer> stack;
+        Stack<Integer> stack1 = new Stack<>();
+        Stack<Integer> stack2 = new Stack<>();
 
-        queue1.add(0);
+        stack1.add(0);
         unique.add(0);
 
         for (int press = 0; press < 3; press++) {
 
-            if (firstQueue) {
-                queue = queue1;
+            if (firstStack) {
+                stack = stack1;
             } else {
-                queue = queue2;
+                stack = stack2;
             }
 
-            while (!queue.isEmpty()) {
-                int currNumber = queue.poll();
+            while (!stack.isEmpty()) {
+                int currNumber = stack.pop();
 
                 for (int[] instruction : instructions) {
                     int newNumber = doInstruction(instruction, currNumber);
@@ -83,15 +83,15 @@ public class Day05 extends Day {
                     }
                     unique.add(newNumber);
 
-                    if (firstQueue) {
-                        queue2.add(newNumber);
+                    if (firstStack) {
+                        stack2.add(newNumber);
                     } else {
-                        queue1.add(newNumber);
+                        stack1.add(newNumber);
                     }
                 }
             }
 
-            firstQueue = !firstQueue;
+            firstStack = !firstStack;
         }
 
         return unique;
@@ -100,24 +100,24 @@ public class Day05 extends Day {
     private Set<Integer> getUniqueNumbersUnder10000() {
         Set<Integer> unique = new HashSet<>();
 
-        boolean firstQueue = true;
-        Queue<Integer> queue;
-        Queue<Integer> queue1 = new LinkedList<>();
-        Queue<Integer> queue2 = new LinkedList<>();
+        boolean firstStack = true;
+        Stack<Integer> stack;
+        Stack<Integer> stack1 = new Stack<>();
+        Stack<Integer> stack2 = new Stack<>();
 
-        queue1.add(0);
+        stack1.add(0);
         unique.add(0);
 
-        while (!queue1.isEmpty() || !queue2.isEmpty()) {
+        while (!stack1.isEmpty() || !stack2.isEmpty()) {
 
-            if (firstQueue) {
-                queue = queue1;
+            if (firstStack) {
+                stack = stack1;
             } else {
-                queue = queue2;
+                stack = stack2;
             }
 
-            while (!queue.isEmpty()) {
-                int currNumber = queue.poll();
+            while (!stack.isEmpty()) {
+                int currNumber = stack.pop();
 
                 for (int[] instruction : instructions) {
                     int newNumber = doInstruction(instruction, currNumber);
@@ -127,15 +127,15 @@ public class Day05 extends Day {
                     }
                     unique.add(newNumber);
 
-                    if (firstQueue) {
-                        queue2.add(newNumber);
+                    if (firstStack) {
+                        stack2.add(newNumber);
                     } else {
-                        queue1.add(newNumber);
+                        stack1.add(newNumber);
                     }
                 }
             }
 
-            firstQueue = !firstQueue;
+            firstStack = !firstStack;
         }
 
         return unique;
