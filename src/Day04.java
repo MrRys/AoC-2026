@@ -22,7 +22,7 @@ public class Day04 extends Day {
         double time = System.currentTimeMillis();
         System.out.println("Part 1: " + solution.part1());
         System.out.println("Time: " + (System.currentTimeMillis() - time) / 1000 + "s");
-        
+
         time = System.currentTimeMillis();
         System.out.println("Part 2: " + solution.part2());
         System.out.println("Time: " + (System.currentTimeMillis() - time) / 1000 + "s");
@@ -75,12 +75,12 @@ public class Day04 extends Day {
         return true;
     }
 
-    private boolean isEqualBarcode(String sub1, String sub2) {
-        for (int i = 0; i < Math.min(sub1.length(), sub2.length()); i++) {
-            if (sub1.charAt(i) == '?' || sub2.charAt(i) == '?') {
+    private boolean isEqualBarcode(String barcode1, String barcode2) {
+        for (int i = 0; i < Math.min(barcode1.length(), barcode2.length()); i++) {
+            if (barcode1.charAt(i) == '?' || barcode2.charAt(i) == '?') {
                 continue;
             }
-            if (sub1.charAt(i) != sub2.charAt(i)) {
+            if (barcode1.charAt(i) != barcode2.charAt(i)) {
                 return false;
             }
         }
