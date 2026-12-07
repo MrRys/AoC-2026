@@ -1,8 +1,5 @@
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Day05 extends Day {
 
@@ -58,24 +55,43 @@ public class Day05 extends Day {
 
     private Set<Integer> getUniqueNumbers3Press() {
         Set<Integer> unique = new HashSet<>();
+
+        boolean firstStack = true;
+        Stack<Integer> stack;
+        Stack<Integer> stack1 = new Stack<>();
+        Stack<Integer> stack2 = new Stack<>();
+
+        stack1.add(0);
         unique.add(0);
 
         for (int press = 0; press < 3; press++) {
 
-            Set<Integer> newUnique = new HashSet<>();
-            for (Integer currNumber : unique) {
+            if (firstStack) {
+                stack = stack1;
+            } else {
+                stack = stack2;
+            }
+
+            while (!stack.isEmpty()) {
+                int currNumber = stack.pop();
 
                 for (int[] instruction : instructions) {
                     int newNumber = doInstruction(instruction, currNumber);
 
-                    if (newUnique.contains(newNumber)) {
+                    if (unique.contains(newNumber)) {
                         continue;
                     }
+                    unique.add(newNumber);
 
-                    newUnique.add(newNumber);
+                    if (firstStack) {
+                        stack2.add(newNumber);
+                    } else {
+                        stack1.add(newNumber);
+                    }
                 }
             }
-            unique = newUnique;
+
+            firstStack = !firstStack;
         }
 
         return unique;
@@ -83,28 +99,43 @@ public class Day05 extends Day {
 
     private Set<Integer> getUniqueNumbersUnder10000() {
         Set<Integer> unique = new HashSet<>();
+
+        boolean firstStack = true;
+        Stack<Integer> stack;
+        Stack<Integer> stack1 = new Stack<>();
+        Stack<Integer> stack2 = new Stack<>();
+
+        stack1.add(0);
         unique.add(0);
 
-        while (true) {
-            Set<Integer> newUnique = new HashSet<>();
+        while (!stack1.isEmpty() || !stack2.isEmpty()) {
 
-            for (Integer currNumber : unique) {
+            if (firstStack) {
+                stack = stack1;
+            } else {
+                stack = stack2;
+            }
+
+            while (!stack.isEmpty()) {
+                int currNumber = stack.pop();
 
                 for (int[] instruction : instructions) {
                     int newNumber = doInstruction(instruction, currNumber);
 
-                    if (newNumber / 10000 > 0 || newUnique.contains(newNumber)) {
+                    if (newNumber / 10000 > 0 || unique.contains(newNumber)) {
                         continue;
                     }
+                    unique.add(newNumber);
 
-                    newUnique.add(newNumber);
+                    if (firstStack) {
+                        stack2.add(newNumber);
+                    } else {
+                        stack1.add(newNumber);
+                    }
                 }
             }
 
-            if (unique.size() == newUnique.size()) {
-                break;
-            }
-            unique = newUnique;
+            firstStack = !firstStack;
         }
 
         return unique;
@@ -174,10 +205,10 @@ public class Day05 extends Day {
                 int second = Integer.parseInt(strInstruction.substring(strInstruction.indexOf('>') + 1));
                 instructions.add(new int[]{3, first, second});
             } else if (strInstruction.startsWith("/")) {
-                int first = Integer.parseInt(strInstruction.substring(1));
+                int first = Integer.parseInt(strInstruction.substring(1, strInstruction.length()));
                 instructions.add(new int[]{2, first});
             } else if (strInstruction.startsWith("*")) {
-                int first = Integer.parseInt(strInstruction.substring(1));
+                int first = Integer.parseInt(strInstruction.substring(1, strInstruction.length()));
                 instructions.add(new int[]{1, first});
             } else {
                 int first = Integer.parseInt(strInstruction);
