@@ -205,10 +205,10 @@ public class Day05 extends Day {
                 int second = Integer.parseInt(strInstruction.substring(strInstruction.indexOf('>') + 1));
                 instructions.add(new int[]{3, first, second});
             } else if (strInstruction.startsWith("/")) {
-                int first = Integer.parseInt(strInstruction.substring(1, strInstruction.length()));
+                int first = Integer.parseInt(strInstruction.substring(1));
                 instructions.add(new int[]{2, first});
             } else if (strInstruction.startsWith("*")) {
-                int first = Integer.parseInt(strInstruction.substring(1, strInstruction.length()));
+                int first = Integer.parseInt(strInstruction.substring(1));
                 instructions.add(new int[]{1, first});
             } else {
                 int first = Integer.parseInt(strInstruction);
