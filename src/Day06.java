@@ -181,14 +181,4 @@ public class Day06 extends Day {
         }
     }
 
-    private static class NodeCoord {
-        int x;
-        int y;
-
-        public NodeCoord(int x, int y) {
-            this.x = x;
-            this.y = y;
-        }
-    }
-
 }
