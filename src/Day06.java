@@ -37,15 +37,14 @@ public class Day06 extends Day {
     }
 
     void parseInput() {
-
         for (String line : getInput()) {
             int[] nodeArr = Arrays.stream(line.split("[,-]"))
                     .mapToInt(Integer::parseInt)
                     .toArray();
 
-            for (int nodeID : nodeArr) {
-                if (!nodes.containsKey(nodeID)) {
-                    nodes.put(nodeID, new Node(nodeID));
+            for (int nodeId : nodeArr) {
+                if (!nodes.containsKey(nodeId)) {
+                    nodes.put(nodeId, new Node(nodeId));
                 }
             }
 
@@ -56,116 +55,120 @@ public class Day06 extends Day {
         }
 
         for (Node node : nodes.values()) {
-            if (node.getNeighborhoodSize() == 2) {
-                corners.add(node.getId());
+            if (node.getNeighborhoodSize() == 4) {
+                center.add(node.getNodeId());
             } else if (node.getNeighborhoodSize() == 3) {
-                edges.add(node.getId());
-            } else if (node.getNeighborhoodSize() == 4) {
-                center.add(node.getId());
+                edges.add(node.getNodeId());
+            } else if (node.getNeighborhoodSize() == 2) {
+                corners.add(node.getNodeId());
             }
         }
     }
 
     public long part1() {
-        int shortestDistance = (int) Math.sqrt(nodes.size()) / 2;
-
-        for (int searchedNodeId : center) {
-            PriorityQueue<Pair> pq = new PriorityQueue<>(Comparator.comparingInt(Pair::getLength));
-
-            Map<Integer, Integer> visited = new HashMap<>();
-            for (Node node : nodes.values()) {
-                visited.put(node.getId(), Integer.MAX_VALUE);
-            }
-
-            pq.add(new Pair(searchedNodeId, 0));
-            visited.put(searchedNodeId, 0);
-            int found = 0;
-
-            while (!pq.isEmpty()) {
-                Pair pair = pq.poll();
-                int currId = pair.getId();
-                int currLength = pair.getLength();
-
-                // If the current node is on the edge, and it has the shortest path, it's 1/4 chance the searched Node is in the center
-                if (edges.contains(currId) && currLength == shortestDistance) {
-                    found++;
-
-                    // If the shortest path to the edge was found 4 times, this is the correct center Node
-                    if (found == 4) {
-                        return searchedNodeId;
-                    }
-                }
-
-                Set<Integer> neighborhood = nodes.get(currId).getNeighborhood();
-                for (int neighbor : neighborhood) {
-                    // If the neighbor Node is on the edge, but the path is too short, searched Node is definitely not the center Node
-                    if (edges.contains(neighbor) && currLength + 1 < shortestDistance) {
-                        pq.clear();
-                        break;
-                    }
-
-                    // If path to neighbor Node is too long, and it's not on the edge, this is not the correct path
-                    if ((corners.contains(neighbor) || center.contains(neighbor)) && (currLength + 1 > shortestDistance)) {
-                        continue;
-                    }
-
-                    // Only add already visited neighbors if shorter path was found
-                    if (currLength + 1 < visited.get(neighbor)) {
-                        pq.add(new Pair(neighbor, currLength + 1));
-                        visited.put(neighbor, currLength + 1);
-                    }
-                }
-            }
-        }
-
-        return 0;
+        return findCenterNode();
     }
 
     public long part2() {
         return 0;
     }
 
+    public long findCenterNode() {
+        int correctPathLength = (int) Math.sqrt(nodes.size()) / 2;
+
+        for (int searchedNodeId : center) {
+            PriorityQueue<PathNode> pq = new PriorityQueue<>(Comparator.comparingInt(PathNode::getLength));
+
+            Map<Integer, Integer> visitedNodes = new HashMap<>();
+            for (Node node : nodes.values()) {
+                visitedNodes.put(node.getNodeId(), Integer.MAX_VALUE);
+            }
+
+            pq.add(new PathNode(searchedNodeId, 0));
+            visitedNodes.put(searchedNodeId, 0);
+            int foundEdges = 0;
+
+            while (!pq.isEmpty()) {
+                PathNode currPathNode = pq.poll();
+                int currNodeId = currPathNode.getNodeId();
+                int currLength = currPathNode.getLength();
+
+                // If the current node is on the edge, and the path to it was the correct length, it's 1/4 chance the searched Node is in the center
+                if (edges.contains(currNodeId) && currLength == correctPathLength) {
+                    foundEdges++;
+
+                    // If the shortest path to the edge was found 4 times, this is the correct center Node
+                    if (foundEdges == 4) {
+                        return searchedNodeId;
+                    }
+                }
+
+                Set<Integer> neighborhood = nodes.get(currNodeId).getNeighborhood();
+                for (int neighbor : neighborhood) {
+                    // If the neighbor Node is on the edge, but the path is too short, searched Node is definitely not the center Node
+                    if (edges.contains(neighbor) && currLength + 1 < correctPathLength) {
+                        pq.clear();
+                        break;
+                    }
+
+                    // If path to neighbor Node is too long, and it's not on the edge, this is not the correct path
+                    if ((corners.contains(neighbor) || center.contains(neighbor)) && (currLength + 1 > correctPathLength)) {
+                        continue;
+                    }
+
+                    // Only add already visited neighbors if shorter path was found
+                    if (currLength + 1 < visitedNodes.get(neighbor)) {
+                        pq.add(new PathNode(neighbor, currLength + 1));
+                        visitedNodes.put(neighbor, currLength + 1);
+                    }
+                }
+            }
+        }
+
+        return 0;
+    }
+
     private static class Node {
-        int id;
+        int nodeId;
         Set<Integer> neighbors;
 
-        public Node(int id) {
-            this.id = id;
+        public Node(int nodeId) {
+            this.nodeId = nodeId;
             this.neighbors = new HashSet<>();
+        }
+
+        public int getNodeId() {
+            return nodeId;
         }
 
         public void addNeighbor(int neighbor) {
             neighbors.add(neighbor);
         }
 
-        public int getNeighborhoodSize() {
-            return neighbors.size();
-        }
-
-        public int getId() {
-            return id;
-        }
-
         public Set<Integer> getNeighborhood() {
             return neighbors;
         }
 
+        public int getNeighborhoodSize() {
+            return neighbors.size();
+        }
+
         @Override
         public String toString() {
-            return "[ " + id + ": " + neighbors + " ]";
+            return "[ " + nodeId + ": " + neighbors + " ]";
         }
     }
 
-    private static class Pair {
+    private static class PathNode {
         int id;
         int length;
 
-        public Pair(int key, int value) {
+        public PathNode(int key, int value) {
             this.id = key;
             this.length = value;
         }
 
-        public int getId() {
+        public int getNodeId() {
             return id;
         }
 
@@ -177,4 +180,15 @@ public class Day06 extends Day {
             return "(" + id + ", " + length + ")";
         }
     }
+
+    private static class NodeCoord {
+        int x;
+        int y;
+
+        public NodeCoord(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+    }
+
 }
